@@ -16,6 +16,6 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifneq ($(filter fde_arm64 fde_arm64_only fde_x86_64, $(TARGET_DEVICE)),)
+ifneq ($(filter fde_arm64 fde_arm64_only fde_ftg340 fde_x86_64, $(TARGET_DEVICE)),)
 include $(call all-makefiles-under,$(LOCAL_PATH))
 endif
