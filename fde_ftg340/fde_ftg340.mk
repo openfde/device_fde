@@ -24,7 +24,7 @@ $(call inherit-product, $(LOCAL_PATH)/../device.mk)
 $(call inherit-product, $(LOCAL_PATH)/../../ftg340/prebuilts.mk)
 
 PRODUCT_BRAND := fde
-PRODUCT_DEVICE := fde_ftg340
+PRODUCT_DEVICE := fde_arm64
 PRODUCT_MANUFACTURER := fde
 PRODUCT_NAME := openfde_fde_ftg340
 PRODUCT_MODEL := OpenFDE FTG340 Device
