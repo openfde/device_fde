@@ -10,6 +10,22 @@
     </hal>
     <hal format="hidl" optional="true">
         <name>vendor.openfde.window</name>
+        <version>1.0</version>
+        <interface>
+            <name>IOpenfdeWindow</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.openfde.window</name>
+        <version>1.1</version>
+        <interface>
+            <name>IOpenfdeWindow</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.openfde.window</name>
         <version>1.2</version>
         <interface>
             <name>IOpenfdeWindow</name>
