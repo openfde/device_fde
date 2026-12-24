@@ -12,8 +12,16 @@
   phone apps from sizing dialogs/popups to the 1920x1080 desktop display
   when they run in a small freeform task.
 
+  Change 388014743 is ActivityInfo.OVERRIDE_EXCLUDE_CAPTION_INSETS_FROM_APP_BOUNDS:
+  excludes the desktop caption bar height from the activity's appBounds and
+  bounds so the window starts below the caption bar. Needed for apps that
+  size full-screen editors directly from DecorView.getHeight() /
+  WindowMetrics.getBounds() and clear mContentRoot's topMargin.
+
   //test legacy display API
   adb shell am compat enable 185004937 ctrip.android.view
+  //test exclude caption insets from app bounds
+  adb shell am compat enable 388014743 com.lemon.lv
 -->
 <overrides>
     <change-overrides changeId="185004937">
@@ -33,6 +41,20 @@
                 enabled="true" />
             <raw-override-value
                 packageName="ctrip.android.view"
+                minVersionCode="-9223372036854775808"
+                maxVersionCode="9223372036854775807"
+                enabled="true" />
+        </raw>
+    </change-overrides>
+    <change-overrides changeId="388014743">
+        <validated>
+            <override-value
+                packageName="com.lemon.lv"
+                enabled="true" />
+        </validated>
+        <raw>
+            <raw-override-value
+                packageName="com.lemon.lv"
                 minVersionCode="-9223372036854775808"
                 maxVersionCode="9223372036854775807"
                 enabled="true" />
