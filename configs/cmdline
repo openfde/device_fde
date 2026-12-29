@@ -1,0 +1,1 @@
+androidboot.hardware=tangorpro androidboot.hardware.platform=gs201 androidboot.bootloader=tangorpro-1.0-11700000 androidboot.serialno=FZ80D07062400000 androidboot.mode=normal androidboot.verifiedbootstate=green androidboot.flash.locked=1 androidboot.vbmeta.device_state=locked androidboot.veritymode=enforcing androidboot.force_normal_boot=0
