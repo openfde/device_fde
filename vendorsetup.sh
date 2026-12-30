@@ -1,3 +1,8 @@
+# risk-control parity: keep build metadata aligned with retail tangorpro
+export BUILD_USERNAME=android-build
+export BUILD_HOSTNAME=abfarm-release-01
+export BUILD_NUMBER=11700000
+
 
 
 function syncFdeApk {

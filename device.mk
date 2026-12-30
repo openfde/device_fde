@@ -17,7 +17,7 @@ MOCK_TARGET_PRODUCT := tangorpro
 MOCK_TARGET_DEVICE := tangorpro
 MOCK_PRODUCT_SYSTEM_BRAND := google
 MOCK_PRODUCT_SYSTEM_DEVICE := tangorpro
-MOCK_PRODUCT_SYSTEM_MANUFACTURER := Android
+MOCK_PRODUCT_SYSTEM_MANUFACTURER := Google
 MOCK_PRODUCT_SYSTEM_MODEL := Pixel Tablet
 MOCK_PRODUCT_SYSTEM_NAME := tangorpro
 MOCK_PRODUCT_MANUFACTURER := Google
@@ -53,7 +53,8 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2668996864
 BOARD_VENDORIMAGE_PARTITION_SIZE := 587202560
 
 
-PRODUCT_SHIPPING_API_LEVEL := 37
+PRODUCT_SHIPPING_API_LEVEL := 33
+VENDOR_SECURITY_PATCH := 2026-06-05
 
 
 # add all configurations
@@ -116,11 +117,14 @@ PRODUCT_PACKAGES += \
     FdeTaskbar \
     TaskManager \
     FdeAiAgent \
+    FdeAssistant \
     LineageSetupWizard \
 
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/fde_systemui/privapp-permissions-fde-systemui.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-fde-systemui.xml
+    $(LOCAL_PATH)/fde_systemui/privapp-permissions-fde-systemui.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-fde-systemui.xml \
+    packages/apps/FdeAssistant/privapp-permissions-fde-assistant.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-fde-assistant.xml \
+    packages/apps/FdeAssistant/signature-permissions-fde-assistant.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/signature-permissions-fde-assistant.xml
 
 PRODUCT_PACKAGES += framework-audio_effects.xml
 
@@ -129,15 +133,26 @@ PRODUCT_PACKAGES += preinstalled-packages-common.xml
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml \
-    frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml \
+    frameworks/native/data/etc/android.hardware.usb.host.xml:system/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:system/etc/permissions/handheld_core_hardware.xml \
     $(LOCAL_PATH)/configs/pc_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/pc_core_hardware.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
     frameworks/native/data/etc/android.hardware.ethernet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.ethernet.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
-    $(LOCAL_PATH)/init.fde.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.fde.rc \
-    $(LOCAL_PATH)/openfde.prop:$(TARGET_COPY_OUT_VENDOR)/openfde.prop \
+    $(LOCAL_PATH)/init.fde.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.platform.rc \
+    $(LOCAL_PATH)/openfde.prop:$(TARGET_COPY_OUT_VENDOR)/etc/vendor_compat.prop
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/cpuinfo:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/cpuinfo \
+    $(LOCAL_PATH)/configs/cmdline:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/cmdline \
+    $(LOCAL_PATH)/configs/version:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/version \
+    $(LOCAL_PATH)/configs/midr_a55:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/midr_a55 \
+    $(LOCAL_PATH)/configs/midr_a78:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/midr_a78 \
+    $(LOCAL_PATH)/configs/midr_x1:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/midr_x1 \
+    $(LOCAL_PATH)/configs/maxfreq_a55:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/maxfreq_a55 \
+    $(LOCAL_PATH)/configs/maxfreq_a78:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/maxfreq_a78 \
+    $(LOCAL_PATH)/configs/maxfreq_x1:$(TARGET_COPY_OUT_VENDOR)/etc/hwmeta/maxfreq_x1
 
 # FDE: static platform compat overrides.
 # Loaded by CompatConfig from /product/etc/appcompat/compat_framework_overrides.xml.
@@ -156,7 +171,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.ringtone=Ring_Synth_04.ogg \
     ro.config.notification_sound=pixiedust.ogg \
     persist.settings.large_screen_opt.enabled=false \
-    wifi.direct.interface=wlp2s0 \
+    wifi.direct.interface=wlan0 \
 
 
 
@@ -210,6 +225,7 @@ PRODUCT_PACKAGES += \
     hwcomposer.openfde \
     hwcomposer.x11 \
     org.openfde.platform \
+    android.hardware.media.c2@1.2-service-openfde \
 
 
 

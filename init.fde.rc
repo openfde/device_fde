@@ -7,3 +7,27 @@ on post-fs-data
     #exec - system system -- /vendor/bin/ipconfigstore
     mkdir /tmp/.X11-unix 0777
     mount none /tmpx11 /tmp/.X11-unix bind
+    # app-visible kernel/hardware metadata normalization
+    mount none /vendor/etc/hwmeta/cpuinfo /proc/cpuinfo bind
+    mount none /vendor/etc/hwmeta/cmdline /proc/cmdline bind
+    mount none /vendor/etc/hwmeta/version /proc/version bind
+    mount tmpfs tmpfs /sys/class/dmi
+    mount none /vendor/etc/hwmeta/midr_a55 /sys/devices/system/cpu/cpu0/regs/identification/midr_el1 bind
+    mount none /vendor/etc/hwmeta/midr_a55 /sys/devices/system/cpu/cpu1/regs/identification/midr_el1 bind
+    mount none /vendor/etc/hwmeta/midr_a55 /sys/devices/system/cpu/cpu2/regs/identification/midr_el1 bind
+    mount none /vendor/etc/hwmeta/midr_a55 /sys/devices/system/cpu/cpu3/regs/identification/midr_el1 bind
+    mount none /vendor/etc/hwmeta/midr_a78 /sys/devices/system/cpu/cpu4/regs/identification/midr_el1 bind
+    mount none /vendor/etc/hwmeta/midr_a78 /sys/devices/system/cpu/cpu5/regs/identification/midr_el1 bind
+    mount none /vendor/etc/hwmeta/midr_x1 /sys/devices/system/cpu/cpu6/regs/identification/midr_el1 bind
+    mount none /vendor/etc/hwmeta/midr_x1 /sys/devices/system/cpu/cpu7/regs/identification/midr_el1 bind
+    mount none /vendor/etc/hwmeta/maxfreq_a55 /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq bind
+    mount none /vendor/etc/hwmeta/maxfreq_a55 /sys/devices/system/cpu/cpu1/cpufreq/cpuinfo_max_freq bind
+    mount none /vendor/etc/hwmeta/maxfreq_a55 /sys/devices/system/cpu/cpu2/cpufreq/cpuinfo_max_freq bind
+    mount none /vendor/etc/hwmeta/maxfreq_a55 /sys/devices/system/cpu/cpu3/cpufreq/cpuinfo_max_freq bind
+    mount none /vendor/etc/hwmeta/maxfreq_a78 /sys/devices/system/cpu/cpu4/cpufreq/cpuinfo_max_freq bind
+    mount none /vendor/etc/hwmeta/maxfreq_a78 /sys/devices/system/cpu/cpu5/cpufreq/cpuinfo_max_freq bind
+    mount none /vendor/etc/hwmeta/maxfreq_x1 /sys/devices/system/cpu/cpu6/cpufreq/cpuinfo_max_freq bind
+    mount none /vendor/etc/hwmeta/maxfreq_x1 /sys/devices/system/cpu/cpu7/cpufreq/cpuinfo_max_freq bind
+    # hide the source files after binding them onto /proc and sysfs
+    mount tmpfs tmpfs /vendor/etc/hwmeta
+    chmod 600 /vendor/etc/init/init.platform.rc

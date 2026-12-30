@@ -187,7 +187,7 @@ static void write_wifi_interface(void) {
     while ((e = readdir(d)) != nullptr) {
         if (strncmp("wl", e->d_name, 2) == 0) {
             SetProperty("wifi.interface", e->d_name);
-            SetProperty("fde.fake_wifi_mac", "0");
+            SetProperty("vendor.sys.fake_wifi_mac", "0");
             break;
         }
     }
